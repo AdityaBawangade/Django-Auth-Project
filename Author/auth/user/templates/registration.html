@@ -1,0 +1,116 @@
+{% extends "app.html" %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Register</h2>
+
+        <!-- Display Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Display Non-field Errors -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">
+                    Username
+                </label>
+                <input type="text"
+                       name="{{ form.username.html_name }}"
+                       id="{{ form.username.id_for_label }}"
+                       class="form-control"
+                       value="{{ form.username.value|default:'' }}"
+                       placeholder="Enter username"
+                       required>
+
+                {% for error in form.username.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                <input type="email"
+                name="{{ form.email.html_name }}"
+               id="{{ form.email.id_for_label }}"
+               class="form-control"
+               value="{{ form.email.value|default:'' }}"
+               placeholder='Enter Email'
+               required>
+
+            {% for error in form.email.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+            </div>
+
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="{{ form.password1.id_for_label }}" class="form-label">
+                    Password
+                </label>
+                <input type="password"
+                       name="{{ form.password1.html_name }}"
+                       id="{{ form.password1.id_for_label }}"
+                       class="form-control"
+                       placeholder="Enter password"
+                       required>
+
+                {% for error in form.password1.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+                <label for="{{ form.password2.id_for_label }}" class="form-label">
+                    Confirm Password
+                </label>
+                <input type="password"
+                       name="{{ form.password2.html_name }}"
+                       id="{{ form.password2.id_for_label }}"
+                       class="form-control"
+                       placeholder="Confirm password"
+                       required>
+
+                {% for error in form.password2.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    Register
+                </button>
+            </div>
+
+            <!-- Login Redirect -->
+            <div class="text-center mt-3">
+                <small>
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login here</a>
+                </small>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
